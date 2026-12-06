@@ -303,10 +303,15 @@ namespace argh
    inline bool parser::is_number(std::string const& arg) const
    {
       // inefficient but simple way to determine if a string is a number (which can start with a '-')
+      // require a whole argument, or else it's false
+      // it's done to avoid negative number ambiguity
       std::istringstream istr(arg);
       double number;
-      istr >> number;
-      return !(istr.fail() || istr.bad());
+      if (!(istr >> number)){
+		return false;	
+      }
+      istr >> std::ws;
+      return istr.eof();
    }
 
    //////////////////////////////////////////////////////////////////////////
